@@ -1,0 +1,106 @@
+{
+  "n_texts": 30,
+  "raters": [
+    "Andrzej",
+    "Filip Z",
+    "Adam"
+  ],
+  "inter_rater_agreement": {
+    "sentiment": [
+      {
+        "rater_a": "Andrzej",
+        "rater_b": "Filip Z",
+        "agreement": 0.9666666666666667,
+        "kappa": 0.945054945054945
+      },
+      {
+        "rater_a": "Andrzej",
+        "rater_b": "Adam",
+        "agreement": 0.9333333333333333,
+        "kappa": 0.8863636363636364
+      },
+      {
+        "rater_a": "Filip Z",
+        "rater_b": "Adam",
+        "agreement": 0.9,
+        "kappa": 0.8295454545454546
+      }
+    ],
+    "emotion": [
+      {
+        "rater_a": "Andrzej",
+        "rater_b": "Filip Z",
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      {
+        "rater_a": "Andrzej",
+        "rater_b": "Adam",
+        "agreement": 0.8666666666666667,
+        "kappa": 0.8153846153846154
+      },
+      {
+        "rater_a": "Filip Z",
+        "rater_b": "Adam",
+        "agreement": 0.8666666666666667,
+        "kappa": 0.8153846153846154
+      }
+    ]
+  },
+  "humans_vs_reference": {
+    "sentiment": {
+      "agreement": 0.9333333333333333,
+      "kappa": 0.8863636363636364,
+      "unanimous_pct": 0.9
+    },
+    "emotion": {
+      "agreement": 0.7666666666666667,
+      "kappa": 0.7150610583446404,
+      "unanimous_pct": 0.8666666666666667
+    }
+  },
+  "models_vs_human_majority": {
+    "herbert_sentiment": {
+      "task": "sentiment",
+      "n": 30,
+      "agreement_vs_human_majority": 0.6333333333333333,
+      "kappa_vs_human_majority": 0.47284345047923326,
+      "agreement_vs_reference_on_subset": 0.6
+    },
+    "bardsai_sentiment": {
+      "task": "sentiment",
+      "n": 30,
+      "agreement_vs_human_majority": 0.6666666666666666,
+      "kappa_vs_human_majority": 0.5161290322580645,
+      "agreement_vs_reference_on_subset": 0.6333333333333333
+    },
+    "horizon_sentiment": {
+      "task": "sentiment",
+      "n": 30,
+      "agreement_vs_human_majority": 0.9333333333333333,
+      "kappa_vs_human_majority": 0.8932384341637011,
+      "agreement_vs_reference_on_subset": 0.8666666666666667
+    },
+    "emotion_roberta_pl6": {
+      "task": "emotion",
+      "n": 30,
+      "agreement_vs_human_majority": 0.6333333333333333,
+      "kappa_vs_human_majority": 0.506726457399103,
+      "agreement_vs_reference_on_subset": 0.5666666666666667
+    },
+    "goemotions_pl_gpt2": {
+      "task": "emotion",
+      "n": 30,
+      "agreement_vs_human_majority": 0.43333333333333335,
+      "kappa_vs_human_majority": 0.29558011049723754,
+      "agreement_vs_reference_on_subset": 0.4
+    },
+    "tabularisai_multilingual": {
+      "task": "emotion",
+      "n": 30,
+      "agreement_vs_human_majority": 0.6,
+      "kappa_vs_human_majority": 0.4666666666666667,
+      "agreement_vs_reference_on_subset": 0.5333333333333333
+    }
+  }
+}

@@ -1,15 +1,15 @@
 {
   "device": "cpu",
-  "platform": "Windows-11-10.0.26200-SP0",
+  "platform": "Windows-11-10.0.26300-SP0",
   "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
   "python_version": "3.13.15",
   "torch_version": "2.15.0+cu134",
   "model": "horizon_sentiment",
   "hf_id": "Horizon-Labs/multilingual-sentiment-small",
-  "n_texts": 55,
-  "warmup_s": 0.021204199991188943,
-  "single_pass_total_s": 1.3300327003234997,
-  "single_pass_mean_ms": 24.18241273315454,
-  "single_pass_median_ms": 19.562099943868816,
-  "batch_total_s": 1.1563360000727698
+  "n_texts": 174,
+  "warmup_s": 0.016952999983914196,
+  "single_pass_total_s": 3.2966649995651096,
+  "single_pass_mean_ms": 18.946350572213273,
+  "single_pass_median_ms": 17.921799968462437,
+  "batch_total_s": 5.376937800028827
 }

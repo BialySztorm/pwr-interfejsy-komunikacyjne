@@ -81,9 +81,11 @@ Summary:
 ## Stage 3: Sentiment benchmark (in progress)
 
 Full details, setup, and usage are in
-[`sentiment-benchmark/README.md`](sentiment-benchmark/README.md). This is a scaffold
-(sync, dataset building, classification, and evaluation implemented and smoke-tested on
-fixtures) — no real Drive sync or model run has been done yet; see
+[`sentiment-benchmark/README.md`](sentiment-benchmark/README.md). The full pipeline (sync,
+dataset building, classification, evaluation, and a blind human-rating comparison) has
+been run against the real shared dataset, and the written report
+([`sentiment-benchmark/docs/main.tex`](sentiment-benchmark/docs/main.tex)) has real
+results and conclusions — only the presentation slide deck is still missing; see
 [`sentiment-benchmark/docs/WYMAGANIA.md`](sentiment-benchmark/docs/WYMAGANIA.md) for exact
 status. Summary:
 

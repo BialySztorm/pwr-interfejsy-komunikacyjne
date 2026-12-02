@@ -1,15 +1,15 @@
 {
   "device": "cpu",
-  "platform": "Windows-11-10.0.26200-SP0",
+  "platform": "Windows-11-10.0.26300-SP0",
   "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
   "python_version": "3.13.15",
   "torch_version": "2.15.0+cu134",
   "model": "bardsai_sentiment",
   "hf_id": "bardsai/twitter-sentiment-pl-base",
-  "n_texts": 55,
-  "warmup_s": 0.02162999997381121,
-  "single_pass_total_s": 1.8344899006187916,
-  "single_pass_mean_ms": 33.35436182943258,
-  "single_pass_median_ms": 23.555399966426194,
-  "batch_total_s": 1.2380453000077978
+  "n_texts": 174,
+  "warmup_s": 0.02004490001127124,
+  "single_pass_total_s": 4.010441299935337,
+  "single_pass_mean_ms": 23.048513218019178,
+  "single_pass_median_ms": 22.07609999459237,
+  "batch_total_s": 6.204140099987853
 }

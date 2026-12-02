@@ -6,8 +6,9 @@ sentymentu i emocji"). 🟢 done · 🟡 partial / pending a real run · 🔴 no
 | Requirement | Status | Notes |
 |---|---|---|
 | 2-3 free Polish-capable tools | 🟢 | 3 sentiment models + 3 emotion models (1 required + 2 optional), see `config.yaml` |
-| Test set from student-prepared utterances, ≥ 50 texts | 🟢 | real Drive sync: 54 texts from 11 speakers parsed, no warnings — see `results/dataset_stats.json` |
-| Same utterances run through all tools | 🟢 | `classify.py --model all` run against the real 54-text dataset; see `results/*/predictions.csv` |
+| Test set from student-prepared utterances, ≥ 50 texts | 🟢 | real Drive sync: 174 texts from 35 speakers parsed (1 file skipped, typo'd sentiment label) — see `results/dataset_stats.json` |
+| Same utterances run through all tools | 🟢 | `classify.py --model all` run against the real 174-text dataset; see `results/*/predictions.csv` |
+| Reference set with human (not just filename-derived) labels, as a subset | 🟢 | `anonymize_texts.py` samples 30 texts (excluding the rater), 3 group members independently rated them blind; `aggregate_ratings.py` compares against the reference and the models — see `results/human_ratings_summary.md` |
 | Reference comparison | 🟢 | `build_dataset.py` derives reference labels from filenames; `evaluate.py` compares against them |
 | Accuracy / Precision / Recall / F1 / confusion matrix | 🟢 | `evaluate.py`, per model, per class + macro + weighted |
 | Per-emotion-category results | 🟢 | per-class F1 in `evaluate.py`; `f1_per_class_*.png` plot |
@@ -17,7 +18,7 @@ sentymentu i emocji"). 🟢 done · 🟡 partial / pending a real run · 🔴 no
 | Weighted final score | 🟢 | computed per model in `results/summary.md` (`Final score` column), now including the manual criteria 5/7/8 |
 | Single utterance vs. larger-set analysis | 🟢 | `classify.py` measures per-text and whole-batch timing separately |
 | Classification time | 🟢 | per-text mean/median + batch total in `timing.json` / `summary.md` |
-| Report + presentation | 🔴 | not started |
+| Report + presentation | 🟡 | `docs/main.tex` written with real results and conclusions; presentation slides not started |
 
 ## Known caveats
 

@@ -1,21 +1,23 @@
 {
-  "total_texts": 55,
+  "total_texts": 174,
   "meets_minimum": true,
   "minimum_required": 50,
-  "speaker_count": 11,
+  "speaker_count": 35,
   "sentiment_distribution": {
-    "negative": 29,
-    "neutral": 13,
-    "positive": 13
+    "negative": 91,
+    "neutral": 41,
+    "positive": 42
   },
   "emotion_distribution": {
-    "anger": 10,
-    "fear": 9,
-    "irony": 9,
-    "none": 12,
-    "joy": 11,
-    "sadness": 4
+    "anger": 29,
+    "fear": 28,
+    "sadness": 16,
+    "none": 38,
+    "joy": 35,
+    "irony": 28
   },
-  "warning_count": 0,
-  "warnings": []
+  "warning_count": 1,
+  "warnings": [
+    "Unknown sentiment label 'postive' in D:\\Projects\\pwr-interfejsy-konwersacyjne\\sentiment-benchmark\\data\\raw\\Marcin Goliasz\\273185-postive-joy.txt, skipped."
+  ]
 }

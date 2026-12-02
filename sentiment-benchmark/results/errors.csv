@@ -1,17 +1,31 @@
 ﻿id,text,ref_sentiment,ref_emotion,pred_herbert_sentiment,pred_bardsai_sentiment,pred_horizon_sentiment,pred_emotion_roberta_pl6,pred_goemotions_pl_gpt2,pred_tabularisai_multilingual
+aleksander_stepaniuk-1,"No super, zamówiłem płytę główną pod AM5, a przyszła pod Intela. Brawo wy 👏",negative,anger,positive,positive,negative,joy,joy,none
 andrzej_manderla-1,"Trzeci raz pytam o status reklamacji telefonu i dalej nikt mi nie odpisał?! Serio, ile można czekać 😡",negative,anger,negative,negative,negative,anger,none,anger
 andrzej_manderla-2,"Słuchawki brzmią świetnie, ale trochę się boję, że lewa znowu przestanie działać jak w poprzednich, a gwarancja kończy mi się za miesiąc.",negative,fear,positive,negative,neutral,fear,fear,fear
 andrzej_manderla-3,"No super, nowy aparat za 4 tysiące, a ładowarki w zestawie oczywiście brak. Brawo, naprawdę przemyślane 👏",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
 andrzej_manderla-4,"Hmm, ciekawy ten nowy model…",neutral,none,positive,positive,positive,joy,none,none
 andrzej_manderla-5,"Laptop doszedł dzień przed czasem i działa bez zarzutu, nie spodziewałem się, że pójdzie tak gładko! 😄",positive,joy,positive,positive,positive,joy,none,joy
+apolonia_abramowicz-2,"No cudownie, według twojej prognozy miało być słonecznie, a jestem cała przemoczona.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+apolonia_abramowicz-5,"Podoba mi się sposób, w jaki przedstawiasz prognozę pogody. Nie mam żadnych zastrzeżeń.",positive,none,positive,positive,positive,joy,joy,none
 dariusz_szypka-1,"Ręczniki nie są brudne, ale obawiam się, czy przy tym hałasie z korytarza da radę tu w ogóle zasnąć.",negative,fear,positive,negative,neutral,fear,fear,fear
 dariusz_szypka-2,"No świetnie, znowu brak ciepłej wody. Naprawdę genialna obsługa jak na hotel 4-gwiazdkowy 👏 Bravo!",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
 dariusz_szypka-3,"Aplikacja na telewizorze działa super, ale klimatyzacja to jakaś porażka... 😡",neutral,anger,positive,negative,neutral,anger,sadness,none
 dariusz_szypka-4,"Płatność przeszła, ale sytuacja z moim zameldowaniem wygląda dosyć specyficznie…",neutral,fear,neutral,neutral,neutral,anger,none,none
+filip_zmyslony-1,"Serio? Nie po to kupowałem telefon za kilka tysięcy, żeby po tygodniu zacinał się przy każdej aplikacji! Ile razy mam jeszcze zgłaszać ten sam problem?!",negative,anger,negative,negative,negative,anger,none,anger
+filip_zmyslony-2,"Obawiam się, że podczas przenoszenia danych na nowy telefon stracę wszystkie zdjęcia i kontakty, bo kopia zapasowa nie chce się zakończyć.",negative,fear,neutral,negative,negative,fear,fear,fear
+filip_zmyslony-3,"No świetnie, kupiłem „superszybki” laptop, a on potrzebuje pięciu minut, żeby otworzyć przeglądarkę — technologia przyszłości 🙃",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+hubert_tanski-1,"Ile razy mam powtarzać, że maluję dwie warstwy, a nie jedną?! 😡 Trzeci raz ta sama zła liczba, totalna porażka.",negative,anger,negative,negative,negative,anger,sadness,anger
+hubert_tanski-2,"Obawiam się, że farba wsiąknie w tapetę i wszystko mi się zważy… 😰 Nie chcę zniszczyć parkietu ani kuchennej zabudowy.",negative,fear,neutral,negative,negative,fear,fear,fear
+hubert_tanski-3,"No świetnie, kolejna precyzyjna wyliczanka i znowu brakuje pół litra. 🙄 Naprawdę uwielbiam jechać drugi raz do sklepu po puszkę.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+igor_wojtun-1,Czemu ciągle odsyłasz mnie do tej samej strony?! Przecież już tam byłem.,negative,anger,negative,neutral,negative,anger,none,anger
+igor_wojtun-2,"Fajnie, że udało mi się złożyć zamówienie, ale trochę się boję, że podałem zły adres i paczka do mnie nie dotrze.",negative,fear,neutral,negative,neutral,fear,fear,fear
+igor_wojtun-3,"Super, akurat kiedy potrzebuję pomocy, czat przestaje działać. Idealnie 🙃",negative,irony,positive,negative,negative,n/a (irony),n/a (irony),n/a (irony)
+igor_wojtun-4,Czy mogę zmienić adres dostawy po złożeniu zamówienia?,neutral,none,neutral,negative,neutral,none,none,none
+igor_wojtun-5,"Nie sądziłem, że pójdzie tak szybko, a już wszystko załatwione! 😄",positive,joy,positive,positive,positive,joy,none,joy
 jakub_borsuk-1,"Nie przechodzi mi BLIK przy finalizacji koszyka, co chwila wywala błąd i znowu muszę klikać od zera, szlag mnie trafia",negative,anger,negative,negative,negative,fear,anger,anger
 jakub_borsuk-2,"No cudownie, płatność niby zeszła z konta, a zamówienie dalej wisi jako nieopłacone – uwielbiam tę płynność zakupów.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
-jakub_borsuk-3,"Szukam kryminału skandynawskiego po polsku, najlepiej z dostępem w miękkiej oprawie.",neutral,none,neutral,positive,neutral,none,none,none
-jakub_borsuk-4,"Fajnie, że poleciłeś mi ten zbiór esejów, bo klimat jest naprawdę super, ale nie jestem pewien, czy nie jest za trudny na wieczorny relaks, a cena też nie należy do najniższych",neutral,sadness,positive,positive,neutral,joy,none,none
+jakub_borsuk-3,"Fajnie, że poleciłeś mi ten zbiór esejów, bo klimat jest naprawdę super, ale nie jestem pewien, czy nie jest za trudny na wieczorny relaks, a cena też nie należy do najniższych",neutral,fear,positive,positive,neutral,joy,none,none
+jakub_borsuk-4,"Szukam kryminału skandynawskiego po polsku, najlepiej z dostępem w miękkiej oprawie.",neutral,none,neutral,positive,neutral,none,none,none
 jakub_borsuk-5,"O stary, ten polecony przez ciebie tytuł to strzał w dziesiątkę! Nie sądziłem, że tak szybko wciągnie mnie historia o życiu w PRL, już wrzucam do koszyka 🔥",positive,joy,positive,positive,positive,joy,none,none
 jakub_gurgul-1,"Trzeci raz dzwonię na infolinię i trzeci raz bot mnie nie rozumie. Mówię wyraźnie „reklamacja”, a ten mi proponuje zmianę taryfy. Nie, nie chcę nowej taryfy, nie chcę słuchać muzyczki przez dwadzieścia minut i nie zamierzam po raz kolejny podawać numeru klienta! Czy naprawdę nie da się po prostu połączyć z człowiekiem?!",negative,anger,negative,negative,negative,fear,none,anger
 jakub_gurgul-2,"No super, pociąg znowu spóźniony o godzinę. Uwielbiam spędzać wieczory na peronie w deszczu, to moja ulubiona rozrywka 🙃 Brawo, kolej, jak zawsze niezawodna.",negative,irony,positive,positive,neutral,n/a (irony),n/a (irony),n/a (irony)
@@ -20,25 +34,104 @@ jakub_gurgul-4,"No dobra, może być. Zobaczymy, jak wyjdzie.",neutral,none,posi
 jakub_sliwka-1,"No super, poleciłeś mi książkę, która ma same beznadziejne opinie. Chciałem książkę, która jest bestsellerem i którą ludzie polecają, a nie taką, która tylko dobrze się sprzedaje, choć czytelnicy ją krytykują.",negative,anger,negative,negative,negative,anger,joy,none
 jakub_sliwka-2,O nie! Została tylko ostatnia sztuka?! Nie będzie więcej egzemplarzy?,negative,fear,negative,neutral,negative,anger,none,none
 jakub_sliwka-5,"Nie jest źle, książka ma w porządku opinie i jest nawet tania.",positive,none,positive,positive,positive,joy,joy,none
+jan_poweski-1,"Serio?! Trzeci raz mówię, że NIE chcę SUV-a, a ty znowu mi wciskasz Tiguana. Weź w końcu słuchaj, co się do ciebie mówi, bo szkoda mi już na to nerwów 😡.",negative,anger,negative,neutral,negative,anger,none,anger
+jan_poweski-2,"Niby ta propozycja z leasingiem wygląda nieźle i cieszę się, że w końcu coś mieści się w ratach, ale sam nie wiem… Pierwszy raz kupuję auto sam i boję się, że nie zauważę jakiegoś haczyka w umowie albo że za rok raty mnie przerosną. Przy umowie zleceniu to chyba nie jest najbezpieczniejszy pomysł, prawda?",negative,fear,neutral,neutral,neutral,fear,fear,fear
+jan_poweski-3,"No genialnie, polecasz mi elektryka z zasięgiem 250 km, chociaż mieszkam w bloku bez ładowarki i co weekend robię 400 km do rodziców. Naprawdę, lepszej rady nie mogłem dostać.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+jan_poweski-4,Jakie jest średnie spalanie Toyoty Corolli Hybrid w cyklu mieszanym i ile litrów pojemności ma bagażnik w wersji kombi?,neutral,none,positive,neutral,neutral,none,none,none
+jan_poweski-5,"Super, to jest dokładnie to, czego szukałem! Octavia kombi z hybrydą zmieści wózek, psa i zakupy, a do tego mieści się w moim budżecie. Dzięki wielkie, jutro jadę na jazdę próbną 😄.",positive,joy,positive,positive,positive,joy,joy,none
+julia_kroczek-1,"Serio?! Trzeci raz pytam, ile mam czekać z tymi rybami, a ty mi znowu gadasz o bakteriach!",negative,anger,negative,negative,negative,anger,none,anger
+julia_kroczek-2,"Akwarium wygląda pięknie i rośliny ładnie rosną, ale od wczoraj kirysy leżą na dnie i prawie nie pływają. Boję się, że to jakaś choroba i stracę całą obsadę.",negative,fear,negative,positive,negative,fear,fear,fear
+julia_kroczek-3,"No pięknie, woda znowu zielona jak w stawie. Dzięki za świetną radę z tym oświetleniem 🙃",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+julia_kroczek-4,Jaką temperaturę powinna mieć woda dla neonków?,neutral,none,positive,neutral,neutral,none,none,none
+julia_kroczek-5,"Nie wierzę, test w końcu pokazał zero azotynów! 😊 Jutro jadę po rybki.",positive,joy,positive,positive,positive,joy,anger,joy
+kacper_kawecki-1,"Nie, nie chcę płacić kartą, chcę zapłacić gotówką! Mam tylko gotówkę, jasne?! Czy mogę rozmawiać z jakimś człowiekiem???",negative,anger,negative,neutral,neutral,anger,anger,none
+kacper_kawecki-2,"Wow, w moim burgerze jest zdechły szczur! Wasza kuchnia musi trzymać bardzo wysokie standardy...",negative,irony,negative,neutral,negative,n/a (irony),n/a (irony),n/a (irony)
+kacper_kawecki-3,"Tak jest, do kebaba będzie sos czosnkowy i mięso wołowe.",neutral,none,positive,positive,neutral,none,joy,none
+kacper_kawecki-5,"Obiad był bardzo dobry, dziękujemy za miłą obsługę, z chęcią przyjdziemy ponownie.",positive,none,positive,positive,positive,joy,joy,joy
+kacper_kubiak-1,"Poproszę menadżera do kasy! Jak w tym lokalu wydaje się komukolwiek, że można oferować ludziom tego typu usługi!",negative,anger,negative,neutral,negative,anger,none,anger
+kacper_kubiak-2,"Przepraszam bardzo! Szybko, tam na zewnątrz chyba ktoś zasłabł!",neutral,fear,negative,neutral,negative,anger,sadness,none
+kacper_kubiak-3,"Ta, jak wiadomo w burgerowni zawsze sprzedaje się kebaby ;p",neutral,irony,neutral,positive,neutral,n/a (irony),n/a (irony),n/a (irony)
+kacper_kubiak-4,"Dzień dobry! Piękny mamy dzisiaj dzionek! A z okazji tak dobrej pogody, pomyślałam sobię, żeby spróbować nową miejscówkę! Jakie tam macie dobre buły do polecenia?",neutral,joy,positive,positive,positive,joy,joy,joy
+kacper_kubiak-5,"Spotkało mnie dzisiaj parę przykrych wydarzeń, ale wasza restauracja zawsze poprawia mi humor w trudnych momentach :)",positive,sadness,positive,positive,positive,joy,none,none
+kacper_tomczyk-1,"To jest jakaś kpina! Od trzech dni próbuję się dodzwonić na waszą infolinię i za każdym razem po 20 minutach czekania rozłącza mnie system. Płacę abonament za usługę, z której w ogóle nie mogę korzystać. Żądam natychmiastowego kontaktu z konsultantem, bo moja cierpliwość właśnie się skończyła!",negative,anger,negative,negative,negative,fear,anger,anger
+kacper_tomczyk-3,"No brawo, kolejna aktualizacja, po której bateria pada w dwie godziny. Naprawdę genialna robota programiści, oby tak dalej.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+kacper_tomczyk-5,Sztos!! W końcu apka działa jak należy i nie wywala przy płatności!,positive,joy,positive,positive,positive,anger,joy,joy
+karol_zajac-1,"Nie no, super pomysł z ukryciem przycisku wylogowania w ustawieniach zaawansowanych.",negative,irony,neutral,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+karol_zajac-3,"Sama wyszukiwarka śmiga teraz błyskawicznie i za to wielki plus, ale ten nowy układ menu jest tak nieintuicyjny, że momentami można dostać szału.",neutral,joy,positive,negative,neutral,anger,none,none
+karol_zajac-4,"No cóż, interfejs wygląda teraz zupełnie inaczej niż w poprzedniej wersji. Trzeba będzie się do tego przyzwyczaić.",neutral,none,positive,neutral,negative,anger,none,none
+karol_zajac-5,"Nie sądziłem, że załatwię tę reklamację tak bezproblemowo i od ręki. Jestem mega pozytywnie zaskoczony obsługą! :)",positive,joy,positive,positive,positive,joy,none,none
+leszek_kryzar-1,"Ile razy mam pytać, czemu ten pociąg znowu stoi?! Trzeci raz w tym tygodniu!",negative,anger,negative,negative,negative,anger,none,anger
+leszek_kryzar-2,"Boję się, że nie zdążę na przesiadkę w Łodzi, a to ostatni pociąg do domu dzisiaj i nie mam gdzie przenocować.",negative,fear,neutral,negative,negative,fear,fear,fear
+leszek_kryzar-3,"No pięknie, czterdzieści minut opóźnienia i zero informacji. Brawo.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+marcin_borkowski-1,"Nie jestem pewien, czy dobrze wypełniłem wniosek o kredyt, trochę się stresuję",negative,fear,neutral,negative,neutral,fear,fear,fear
+marcin_borkowski-2,"Ależ oczywiście, uwielbiam czekać godzinę na infolinii, żeby umówić przegląd.",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+marcin_borkowski-3,Niestety auto nie przeszło przeglądu i naprawa się nie opłaca.,negative,sadness,negative,negative,negative,anger,none,none
+marcin_borkowski-4,To dość odważny kolor jak na rodzinne auto…,neutral,none,positive,positive,neutral,anger,joy,none
+marcin_borkowski-5,"Na początku byłem sceptyczny, bo poprzedni salon mnie zawiódł, ale tutaj konsultant wszystko cierpliwie wyjaśnił i biorę ten pakiet",positive,joy,positive,neutral,positive,joy,none,none
+marcin_goliasz-1,"Co to ma znaczyć?! Czemu w hotelowej restauracji została nam podana kawa na mleku krowim, skoro zamawialiśmy z napojem owsianym?? Zostaną Państwo obciążeni kosztami adrenaliny z powodu szoku anafilaktycznego",negative,anger,negative,negative,negative,anger,none,none
+marcin_goliasz-2,"Naprawdę dziękujemy za te nieświeże ręczniki i ""prezent"" po poprzednim kliencie pod prysznicem. Naprawdę podziwiam wasze przywiązanie do czystości pokoi i podstawowych standardów sanitarnych",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+marcin_goliasz-3,"Nie udało mi się zarezerwować pokoju w Państwa hotelu na naszą rocznicę :( Mamy już kupione bilety lotnicze, a Państwa hotel jest jedynym w okolicy, który by nam odpowiadał. Na pewno nie można nić zrobić? Obawiam się perspektywy zrujnowanej rocznicy",neutral,fear,negative,negative,negative,fear,fear,fear
 mateusz_dejewski-1,"Przyjechałem tutaj głównie dla basenu zewnętrznego, a od dwóch dni jest zamknięty z powodu awarii. Kiedy zamierzacie coś z tym zrobić?",negative,anger,neutral,neutral,negative,anger,none,none
 mateusz_dejewski-3,"No świetnie, hotel Gwiazda Morza reklamuje się jako all inclusive, a po kolacji okazało się, że większość napojów jest dodatkowo płatna. Naprawdę wspaniała definicja all inclusive.",negative,irony,positive,neutral,negative,n/a (irony),n/a (irony),n/a (irony)
 mateusz_dejewski-5,"Właśnie wróciłem z wycieczki organizowanej przez Wasz hotel, wspaniale się bawiłem :) Świetna atmosfera, super przewodnik i piękne widoki. Czy jutro są jeszcze jakieś podobne atrakcje?",positive,joy,positive,positive,positive,joy,joy,none
+mateusz_gawowski-1,"Ile jeszcze mam czekać?! Amortyzatory KYB miały być wczoraj, a status od tygodnia stoi na „w realizacji”. Auto klienta blokuje mi stanowisko w warsztacie, klient dzwoni co godzinę, a od was nikt nawet nie odbiera telefonu. Jeszcze jeden taki numer i zamawiam gdzie indziej.",negative,anger,negative,negative,negative,anger,none,anger
+mateusz_gawowski-2,"Brawo, trzeci raz zamawiam prawe lusterko do C-HR i trzeci raz dostaję lewe. Może za czwartym razem chociaż kolor się zgodzi",negative,irony,neutral,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+mateusz_gawowski-3,"Dzięki, że tak długo szukałeś, ale skoro oryginalnej tylnej szyby do Celiki już nigdzie nie ma, to chyba czas się z nią pożegnać… Jeździł nią jeszcze mój tata.",negative,sadness,negative,neutral,neutral,anger,joy,sadness
+mateusz_gawowski-4,"Szukam filtra kabinowego i filtra powietrza do Lexusa RX 450h z 2019 r., numer VIN mogę podać. Poproszę listę zamienników z cenami netto i informację, które są dostępne od ręki w magazynie we Wrocławiu.",neutral,none,neutral,neutral,neutral,none,joy,none
+mateusz_gawowski-5,"Myślałem, że nikt już nie ma części do tak starego Avensisa, a tu proszę – oryginalne wahacze na stanie i odbiór jeszcze dziś! Ratujecie mi weekend 😁",positive,joy,positive,positive,positive,anger,none,joy
+mateusz_omiecinski-1,Z samego serca piekieł dźgam cię! Z nienawiści pluję na ciebie ostatnim tchem!,negative,anger,negative,negative,negative,fear,anger,anger
+mateusz_omiecinski-2,"Ciągle sprawdzam drzwi, chociaż wiem, że nikt nie przyjdzie. Zanim wyszli, powiedziałem im, że wszystko w porządku. Żałuję, że to powiedziałem. Nie wiem, czy zniosę kolejną noc czekania i nasłuchiwania, czy nie rozlegnie się jakiś dźwięk, który może nigdy nie nadejść.",negative,fear,neutral,neutral,negative,fear,sadness,fear
+mateusz_omiecinski-3,"Jutro, i jutro, i jutro,
+Pełznie w tym drobnym tempie z dnia na dzień,
+Aż do ostatniej sylaby zapisanego czasu;
+A wszystkie nasze wczoraj rozświetlały głupcom
+Drogę ku prochowi śmierci",negative,sadness,negative,neutral,negative,sadness,none,none
+mateusz_omiecinski-4,"oh, jaki piękny dziś dzień",neutral,irony,positive,positive,positive,n/a (irony),n/a (irony),n/a (irony)
+mateusz_omiecinski-5,"Nareszcie piątek, piąteczek, piątunio. Mogę zostawić szarą rzeczywistość tygodnia, odpalić GTA VI i grać cały dzień",positive,joy,positive,positive,positive,anger,joy,none
+micha_sosnowski-1,"Nie jestem pewien, czy dobrze rozumiem ten krok, i trochę się obawiam, że zepsuję całe danie, na które czekają goście.",negative,fear,neutral,negative,neutral,fear,fear,fear
+micha_sosnowski-5,"Dziękuję za pomoc, bez niej bym sobie nie poradził. Mama zawsze mi to tłumaczyła, ale już jej nie ma 😢",positive,sadness,positive,negative,negative,sadness,joy,joy
+micha_wasinski-3,"Ten przepis niby nie wygląda źle, ale bez zdjęcia gotowego dania trudno powiedzieć, co z tego wyjdzie.",neutral,none,negative,neutral,neutral,anger,none,none
+micha_wasinski-4,"Mega wyszła ta szarlotka, w życiu bym nie powiedział, że uda mi się ją ogarnąć za pierwszym razem! 😋🍰",positive,joy,positive,negative,positive,joy,sadness,joy
+micha_wasinski-5,"Zrobiłem dzisiaj ten barszcz według przepisu z aplikacji i wyszedł dokładnie taki, jaki kiedyś gotowała moja babcia. Aż się wzruszyłem przy stole, bo smakuje cudownie, chociaż trochę smutno się robi, że już nie mogę jej powiedzieć, jak świetnie ten przepis się sprawdził.",positive,sadness,positive,positive,positive,sadness,sadness,joy
+mieszko_szczekla-1,"Ile razy mam jeszcze pisać w sprawie tego zasilacza?! Trzeci raz wysyłam zdjęcia, a wy dalej nic nie wiecie.",negative,anger,negative,neutral,negative,anger,none,anger
+mieszko_szczekla-2,"Konsultant na czacie był naprawdę miły i pomocny, ale i tak jest mi przykro, bo komputer na urodziny syna nie dojdzie na czas.",negative,sadness,positive,negative,neutral,sadness,sadness,joy
+mieszko_szczekla-3,"Hmm, ciekawy ten nowy konfigurator zestawów… zobaczymy, jak się sprawdzi w praktyce.",neutral,none,positive,positive,neutral,none,none,none
+mieszko_szczekla-4,"Serio?! Nie spodziewałem się, że zwrot pieniędzy za monitor pójdzie tak szybko 😮 sztos",positive,joy,negative,neutral,negative,anger,none,none
+mieszko_szczekla-5,"Nie mogę powiedzieć, żebym był niezadowolony – montaż zestawu zrobiony porządnie, a kable ładnie poprowadzone.",positive,none,positive,positive,positive,joy,none,joy
 myroslav_hryniuka-1,Ile razy mam jeszcze zgłaszać tę windę?! 😡,negative,anger,negative,neutral,negative,anger,none,anger
 myroslav_hryniuka-2,"No super, znowu winda w C-13 nie działa, jak zwykle 🙃",negative,irony,neutral,negative,negative,n/a (irony),n/a (irony),n/a (irony)
 myroslav_hryniuka-3,"Dzięki za trasę, ale szkoda, że znowu muszę jechać dookoła, bo przy głównym wejściu nadal nie ma podjazdu.",negative,sadness,positive,negative,neutral,anger,joy,none
 myroslav_hryniuka-4,"Podaj, proszę, godziny otwarcia biblioteki w budynku D-21.",neutral,none,positive,neutral,neutral,none,none,none
+natalia_marszaek-1,"Ile razy mam jeszcze klikać „wyślij”, żeby ten formularz zaskoczył?! Totalna porażka, znowu wywaliło cały tekst w kosmos... 😡",negative,anger,negative,negative,negative,anger,sadness,anger
+natalia_marszaek-3,"No genialnie, kolejna aktualizacja i znowu nic nie działa. Naprawdę uwielbiam tracić pół godziny na szukanie opcji, które wcześniej były pod ręką 🙄",negative,irony,negative,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+natalia_marszaek-4,"Niby funkcja działa poprawnie, ale w sumie trudno powiedzieć, czy w tej wersji jest lepiej niż wcześniej.",neutral,none,positive,neutral,neutral,none,joy,none
 natalia_suda-2,"Bardzo zależy mi na tej ofercie i strasznie się jaram technologiami w Waszym stacku, ale nie ukrywam, że mam lekki stres przed live codingiem, bo dawno nie rozwiązywałem zadań algorytmicznych pod presją czasu.",negative,fear,positive,positive,neutral,fear,none,fear
 natalia_suda-3,"Cudownie, rozmowa rekrutacyjna o 7:30 rano w poniedziałek po dwóch godzinach snu brzmi jak spełnienie marzeń każdego kandydata…",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
 natalia_suda-4,"Praca w modelu hybrydowym, maksymalnie dwa dni z biura we Wrocławiu, reszta zdalnie.",neutral,none,positive,positive,neutral,none,none,none
+piotr_bogacki-1,"To jest jakiś żart?! Rezerwowaliśmy pokój głównie dla basenu i groty solnej, a na miejscu okazuje się, że nie ma ani jednego wolnego terminu na zabiegi, a woda w basenie jest lodowata. Nikt nas wcześniej nie uprzedził o awarii!",negative,anger,negative,negative,negative,anger,joy,anger
+piotr_bogacki-2,"No po prostu genialnie, wyciąg na Kopę znowu nieczynny przez wiatr, a w hotelowym pokoju gier działa tylko jeden stół do ping-ponga bez paletek. Wymarzony urlop w górach, naprawdę 🙃",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+piotr_bogacki-3,"Sam hotel i widoki z okna na Karkonosze są przepiękne, ale prognozy pogody na jutro straszą załamaniem i oblodzeniem szlaków... Trochę się boję, że utknęliśmy tu bez planu B na resztę weekendu :/",neutral,fear,positive,negative,neutral,fear,fear,fear
+piotr_strycharczyk-1,Ile razy mam wpisywać ten sam numer VIN?!,negative,anger,negative,negative,neutral,anger,none,anger
+piotr_strycharczyk-2,"Boję się, że po podpisaniu umowy nie będę mógł z niej zrezygnować.",negative,fear,neutral,negative,negative,fear,fear,fear
+piotr_strycharczyk-3,"No świetnie, formularz znowu wyczyścił mi wszystkie dane",negative,irony,neutral,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+piotr_strycharczyk-4,Poproszę ofertę leasingu na kombi z silnikiem hybrydowym.,neutral,none,neutral,neutral,neutral,none,joy,none
 vladyslav_yevkov-1,"Boję się, że utknę w windzie, bo ostatnio ciągle się psuje.",negative,fear,neutral,negative,negative,fear,fear,fear
 vladyslav_yevkov-2,"Dzięki, naprawdę bardzo pomocne, że podjazd zamknięto akurat w sesji.",negative,irony,positive,positive,positive,n/a (irony),n/a (irony),n/a (irony)
 vladyslav_yevkov-3,"Chciałem zgłosić, że podjazd przy bibliotece jest zamknięty. Szkoda, bo to jedyne wejście, z którego mogę skorzystać.",negative,sadness,negative,neutral,negative,anger,joy,none
 vladyslav_yevkov-4,"To ciekawe, że trasa prowadzi przez parking…",neutral,none,neutral,neutral,neutral,joy,joy,none
 vladyslav_yevkov-5,"Nie było tak źle, jak się spodziewałem – wejście bez progów działało!",positive,joy,positive,positive,positive,joy,none,joy
+wiktor_kubera-1,"Pociąg był wygodny i czysty, ale klimatyzacja nie działała przez całą drogę, więc było strasznie duszno.",negative,none,neutral,negative,neutral,anger,anger,none
+wiktor_kubera-2,Niestety nie udało mi się zwrócić biletu w aplikacji i przepadło mi osiemdziesiąt złotych.,negative,sadness,negative,negative,negative,sadness,sadness,none
+wiktor_kubera-3,"Hmm, ciekawa ta nowa wyszukiwarka połączeń…",neutral,none,neutral,positive,neutral,joy,none,none
+wiktor_kubera-5,"Nie powiem, żeby obsługa w pociągu była niemiła.",positive,none,positive,negative,neutral,anger,anger,none
 wiktor_piekarski-2,"Ucieszyłem się, że w końcu znalazłem kombi z automatem w moim budżecie, ale trochę się boję, że wpakuję się w kosztowną naprawę. Sprzedawca nie ma faktur z ostatnich dwóch lat i nie wiem, co w tym czasie było robione przy aucie. Możesz mi powiedzieć, o co zapytać przed jazdą próbną?",negative,fear,neutral,neutral,neutral,fear,fear,fear
 wiktor_piekarski-3,"No cudownie, proszę o kombi do 80 tysięcy, a ty mi pokazujesz SUV-y po 140. Dokładnie o to mi chodziło 🙃",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
 wiktor_piekarski-4,"Nie wiem jeszcze, czy potrzebuję większego auta. Możesz porównać pojemność bagażnika Corolli Touring Sports i Octavii Kombi?",neutral,none,positive,neutral,neutral,none,none,none
 wiktor_piekarski-5,"Ale super, wózek wchodzi do bagażnika bez składania! :D",positive,joy,positive,positive,positive,joy,none,joy
+wojciech_krzos-1,"No świetnie, kolejny raz ktoś zmienił ustalenia w ostatniej chwili i teraz wszyscy mają udawać, że to było oczywiste. Serio, ile można?",negative,anger,neutral,neutral,negative,anger,joy,anger
+wojciech_krzos-2,"Mam jutro prezentację i niby wszystko przećwiczyłem, ale wciąż myślę, że zatnę się przy pierwszym pytaniu.",negative,fear,neutral,neutral,neutral,anger,none,none
+wojciech_krzos-3,"Fantastycznie, pociąg odwołany pięć minut przed odjazdem, a aplikacja oczywiście poinformowała mnie o tym z wyprzedzeniem. Cudowna organizacja 🙃",negative,irony,positive,positive,negative,n/a (irony),n/a (irony),n/a (irony)
+wojciech_krzos-4,"Niby dzień jak każdy, ale wróciłem do pustego mieszkania i jakoś nagle zrobiło się bardzo cicho.",negative,sadness,neutral,negative,neutral,sadness,none,sadness
 yevhenii_lukianenko-1,"Zgłaszałem uszkodzony krawężnik przy C-3 już trzy tygodnie temu i do dziś nikt nic z tym nie zrobił, to jest po prostu skandal.",negative,anger,negative,negative,negative,anger,sadness,anger
 yevhenii_lukianenko-2,"Nie jestem pewien, czy dam radę sam dojechać do budynku D-20… 😟",negative,fear,neutral,neutral,neutral,anger,none,fear
 yevhenii_lukianenko-5,"Spoko, dzięki za info, lecę na zajęcia 👍",positive,none,positive,positive,positive,joy,joy,none

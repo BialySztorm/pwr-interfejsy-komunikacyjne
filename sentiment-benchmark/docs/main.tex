@@ -1,0 +1,365 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[polish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{polish}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Raport z badania porównawczego narzędzi do rozpoznawania sentymentu i emocji}
+\author{Adam Krzywicki - 272523 \and Andrzej Manderla - 294692 \and Filip Zmyślony - 275748}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Wstęp i cel badania}
+Celem niniejszego badania jest ocena przydatności sześciu bezpłatnych narzędzi (modeli
+Hugging Face) do automatycznej analizy sentymentu i rozpoznawania emocji w polskich
+wypowiedziach tekstowych, w kontekście ich wykorzystania w interfejsie konwersacyjnym
+sklepu elektronicznego. Trzy narzędzia klasyfikują sentyment (negative/neutral/positive),
+trzy -- emocje (joy/sadness/anger/fear/none), jedno z nich jest narzędziem wymaganym
+w brief'ie, dwa pozostałe opcjonalnymi.
+
+\section{Wybrane narzędzia}
+
+\subsection{Sentyment}
+\begin{itemize}
+    \item \textbf{herbert\_sentiment} (\texttt{Voicelab/herbert-base-cased-sentiment}) --
+    HerBERT, licencja CC~BY~4.0, $\sim$130M parametrów.
+    \item \textbf{bardsai\_sentiment} (\texttt{bardsai/twitter-sentiment-pl-base}) --
+    HerBERT fine-tuned na polskiej wersji TweetEval, licencja CC~BY~4.0, $\sim$130M.
+    \item \textbf{horizon\_sentiment} (\texttt{Horizon-Labs/multilingual-sentiment-small}) --
+    mmBERT-small, wielojęzyczny, licencja Apache-2.0, $\sim$141M.
+\end{itemize}
+
+\subsection{Emocje}
+\begin{itemize}
+    \item \textbf{emotion\_roberta\_pl6} (\texttt{visegradmedia-emotion/Emotion\_RoBERTa\_polish6},
+    \textit{wymagane}) -- RoBERTa, 6 klas (anger, fear, disgust, sadness, joy, "none of
+    them"), licencja MIT, $\sim$355M. Model w swoim \texttt{config.json} nie ma nazwanych
+    etykiet (same \texttt{LABEL\_0}--\texttt{LABEL\_5}) -- kolejność klas zweryfikowano
+    empirycznie (jedno jednoznaczne przykładowe zdanie na emocję $\to$ indeks \texttt{argmax}).
+    \item \textbf{goemotions\_pl\_gpt2} (\texttt{nie3e/go-emotions-polish-gpt2-small-v0.0.1},
+    opcjonalne) -- GPT-2 fine-tuned na polskim tłumaczeniu GoEmotions, 28 etykiet
+    multi-label, licencja MIT, $\sim$124M.
+    \item \textbf{tabularisai\_multilingual} (\texttt{tabularisai/multilingual-emotion-classification},
+    opcjonalne) -- XLM-RoBERTa, 11 etykiet multi-label (w tym contempt, frustration,
+    love, gratitude), wielojęzyczny, licencja MIT, $\sim$278M.
+\end{itemize}
+
+\subsection{Mapowanie etykiet}
+Wszystkie modele zmapowano do wspólnej przestrzeni: sentyment
+\{negative, neutral, positive\} (bez zmian wobec etykiet surowych), emocje
+\{joy, sadness, anger, fear, none\} -- \texttt{disgust} scalono z \texttt{anger}
+(decyzja projektowa, żaden z modeli nie traktuje wstrętu sensownie odrębnie od wrogości
+w kontekście przydatnym dla interfejsu konwersacyjnego). Dla modeli multi-label przyjęto:
+etykieta surowa z najwyższym wynikiem po zmapowaniu, a jeśli jej wynik jest niższy niż
+próg 0,5 -- wynik \texttt{none}. \textbf{Ironia} nie jest częścią przestrzeni emocji (żaden
+model jej nie rozpoznaje) -- ewaluowana osobno, tylko pod kątem sentymentu (referencja:
+\texttt{negative}), z raportowaniem, jak często model "daje się zmylić" i przewiduje
+\texttt{positive}.
+
+\section{Metodologia i zbiór testowy}
+
+\subsection{Zbiór danych}
+Zbiór testowy przygotowała grupa projektowa: 174 wypowiedzi od 35 osób (docelowo po 5 na
+osobę, z nielicznymi odstępstwami -- jedna osoba zgłosiła plik z literówką w nazwie
+sentymentu, \texttt{postive} zamiast \texttt{positive}, odrzucony automatycznie z
+ostrzeżeniem, bez przerywania przetwarzania pozostałych 174 tekstów), zebranych we
+wspólnym folderze Google Drive, z etykietami referencyjnymi wynikającymi z nazwy pliku
+(\texttt{<indeks>-<sentyment>-<emocja>.txt}). Rozkład referencyjny: sentyment -- 91
+negative, 41 neutral, 42 positive; emocje -- 29 anger, 28 fear, 28 irony, 38 none, 35 joy,
+16 sadness.
+
+\subsection{Klasyfikacja i pomiar czasu}
+Każdy model wczytywany jest jednorazowo (poza pomiarem czasu), z rozgrzewką przed
+pomiarem. Czas mierzony jest dwojako: (1) pojedynczo dla każdej wypowiedzi (symulacja
+klasyfikacji jednej, nadchodzącej wiadomości w interfejsie konwersacyjnym) oraz
+(2) łącznie dla całego zbioru przetworzonego w jednym batchu (symulacja analizy
+większego zbioru offline). Obliczenia wykonano na CPU.
+
+\subsection{Ocena ludzka (podzbiór 30 tekstów)}
+Aby ocenić, jak dobrze referencja wynikająca z nazwy pliku odpowiada rzeczywistej,
+subiektywnej ocenie człowieka, wylosowano 30 tekstów ze wspólnego zbioru (z wyłączeniem
+wypowiedzi Andrzeja Manderli, aby jego własna ocena nie była obciążona znajomością
+własnych tekstów) i zanonimizowano je (\texttt{scripts/anonymize\_texts.py}) -- oceniający
+widzieli tylko treść tekstu, bez autora i bez referencyjnej etykiety. Wszyscy trzej
+członkowie grupy ocenili niezależnie te same 30 tekstów pod kątem sentymentu i emocji
+(\texttt{rating\_sheet-001/002/003.csv}), a wynik porównano z referencją i z modelami
+(\texttt{scripts/aggregate\_ratings.py}).
+
+\subsection{Kryteria i wagi oceny końcowej}
+Kryteria 1--9 z brief'u zostały zoperacjonalizowane w \texttt{config.yaml}
+(\texttt{evaluation.criteria\_weights}) jako: poprawność (0,20; makro-F1), skuteczność
+per emocja (0,15; średnie F1 per klasa z wyłączeniem none/neutral), odporność (0,15;
+średnia dokładności na podzbiorach negacja/ironia/niejednoznaczność), zgodność z
+referencją (0,10; kappa Cohena przeskalowana do [0,1]), zakres etykiet (0,10, ocena
+manualna), wsparcie pojedyncza/zbiór (0,05; przyspieszenie przy batchu), czytelność
+(0,10, ocena manualna), łatwość integracji (0,05, ocena manualna), czas (0,10;
+znormalizowany względem innych modeli w tym przebiegu). Wagi i oceny manualne są
+propozycją projektową, nie oficjalną punktacją z brief'u.
+
+\section{Wyniki badań}
+
+\subsection{Dokładność i F1}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & Zadanie & Accuracy & Makro F1 & Ocena końcowa \\
+\midrule
+horizon\_sentiment        & sentyment & \textbf{0,839} & \textbf{0,837} & \textbf{0,776} \\
+bardsai\_sentiment        & sentyment & 0,621 & 0,613 & 0,597 \\
+herbert\_sentiment        & sentyment & 0,598 & 0,584 & 0,571 \\
+tabularisai\_multilingual & emocje    & 0,795 & 0,786 & 0,719 \\
+emotion\_roberta\_pl6     & emocje    & 0,760 & 0,764 & 0,633 \\
+goemotions\_pl\_gpt2      & emocje    & 0,568 & 0,564 & 0,579 \\
+\bottomrule
+\end{tabular}
+\caption{Wyniki ogólne (n=174, poza emocjami gdzie n=146 po wyłączeniu podzbioru ironii).}
+\end{table}
+
+\texttt{horizon\_sentiment} wyraźnie dominuje wśród modeli sentymentu (najmniejszy model,
+a najlepszy wynik), \texttt{tabularisai\_multilingual} -- wśród modeli emocji. Oba modele
+"multilingual" wygrywają w swojej kategorii, co jest zaskakujące wobec założenia, że
+modele dedykowane polszczyźnie (HerBERT) powinny radzić sobie lepiej z językiem
+ojczystym -- w praktyce nowsza architektura (mmBERT, XLM-RoBERTa) i/lub lepsze dane
+treningowe miały większe znaczenie niż sama specjalizacja językowa.
+
+\subsection{Wyniki per klasa}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Model & Klasa & Precyzja & Recall & F1 \\
+\midrule
+herbert\_sentiment & negative & 0,91 & 0,47 & 0,62 \\
+                   & neutral  & 0,48 & 0,49 & 0,48 \\
+                   & positive & 0,48 & 0,98 & 0,65 \\
+\midrule
+horizon\_sentiment & negative & 0,94 & 0,79 & 0,86 \\
+                   & neutral  & 0,65 & 0,85 & 0,74 \\
+                   & positive & 0,91 & 0,93 & 0,92 \\
+\midrule
+emotion\_roberta\_pl6 & joy    & 0,73 & 0,86 & 0,79 \\
+                      & sadness & 1,00 & 0,62 & 0,77 \\
+                      & anger   & 0,56 & 0,83 & 0,67 \\
+                      & fear    & 0,81 & 0,79 & 0,80 \\
+                      & none    & 1,00 & 0,66 & 0,79 \\
+\midrule
+tabularisai\_multilingual & joy    & 0,84 & 0,77 & 0,81 \\
+                          & sadness & 1,00 & 0,44 & 0,61 \\
+                          & anger   & 1,00 & 0,79 & 0,88 \\
+                          & fear    & 1,00 & 0,82 & 0,90 \\
+                          & none    & 0,59 & 0,95 & 0,73 \\
+\bottomrule
+\end{tabular}
+\caption{Wybrane wyniki per klasa (pełne wyniki wszystkich 6 modeli: \texttt{results/summary.json}).}
+\end{table}
+
+Powtarzający się wzorzec: wysoka precyzja, niski recall dla klasy "trudnej" (negative u
+herbert\_sentiment -- model woli nie ryzykować i oznacza niejednoznaczne negatywne
+wypowiedzi jako positive/neutral; sadness u obu modeli emocji, choć przy większym
+zbiorze (16 referencyjnych przykładów, zamiast wcześniejszych 3) oba modele faktycznie
+wykrywają część przypadków, F1=0,77 i 0,61 odpowiednio -- znacznie lepiej niż na
+mniejszym zbiorze, gdzie \texttt{emotion\_roberta\_pl6} nie wykrył ani jednego). Mimo
+wzrostu, \texttt{sadness} wciąż ma najmniej przykładów referencyjnych (16 z 146) ze
+wszystkich klas emocji.
+
+\subsection{Odporność na negację, ironię i niejednoznaczność}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Negacja & Emoji & Krótkie & Długie & Niejedn. \\
+\midrule
+herbert\_sentiment        & 0,65 & 0,64 & 0,67 & 0,58 & 0,54 \\
+bardsai\_sentiment        & 0,71 & 0,60 & 0,62 & 0,62 & 0,62 \\
+horizon\_sentiment        & \textbf{0,77} & \textbf{0,91} & \textbf{0,85} & \textbf{0,84} & \textbf{0,83} \\
+emotion\_roberta\_pl6     & 0,74 & 0,85 & 0,69 & 0,78 & 0,63 \\
+goemotions\_pl\_gpt2      & 0,53 & 0,48 & 0,56 & 0,57 & 0,61 \\
+tabularisai\_multilingual & \textbf{0,80} & 0,82 & \textbf{0,88} & 0,77 & \textbf{0,85} \\
+\bottomrule
+\end{tabular}
+\caption{Dokładność (accuracy) w podzbiorach (próg "krótkie" = $\leq$10 słów), n=174.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Model & \% "zmylonych" przez ironię (predykcja positive) \\
+\midrule
+herbert\_sentiment & \textbf{75\%} \\
+bardsai\_sentiment & 86\% \\
+horizon\_sentiment & \textbf{7\%} \\
+\bottomrule
+\end{tabular}
+\caption{Podzbiór ironii (n=28, referencja: negative) -- odsetek przypadków, w których
+model sentymentu przewidział positive mimo ironicznego, w praktyce negatywnego wydźwięku.}
+\end{table}
+
+Różnica między \texttt{horizon\_sentiment} (7\% zmyleń) a \texttt{bardsai\_sentiment}
+(86\% zmyleń) jest największą pojedynczą różnicą zaobserwowaną w całym badaniu --
+\texttt{horizon\_sentiment} wyraźnie \emph{nie} opiera się jedynie na powierzchownych
+sygnałach leksykalnych ("super", "świetnie"), podczas gdy pozostałe dwa modele sentymentu
+praktycznie zawsze interpretują takie słowa jako pozytywne, niezależnie od kontekstu --
+wzorzec potwierdzony teraz na znacznie większym podzbiorze ironii (28 tekstów, zamiast
+wcześniejszych 10), więc nie jest przypadkiem małej próby.
+
+\subsection{Czas klasyfikacji}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Model & Śr. czas/tekst [ms] & Czas batch [s] \\
+\midrule
+horizon\_sentiment        & \textbf{18,95} & zob. \texttt{results/*/timing.json} \\
+bardsai\_sentiment        & 23,05 & \\
+emotion\_roberta\_pl6     & 25,22 & \\
+herbert\_sentiment        & 25,85 & \\
+goemotions\_pl\_gpt2      & 26,12 & \\
+tabularisai\_multilingual & 27,41 & \\
+\bottomrule
+\end{tabular}
+\caption{Czas klasyfikacji pojedynczej wypowiedzi (CPU), n=174.}
+\end{table}
+
+Przy większym zbiorze różnice czasowe między modelami emocji się zacierają (wszystkie
+w przedziale 25--27~ms) -- \texttt{goemotions\_pl\_gpt2} nie jest już wyraźnie
+najwolniejszy jak przy n=60, co sugeruje, że wcześniejsza różnica częściowo wynikała z
+szumu pomiaru na małej próbie, a nie z fundamentalnej różnicy architektonicznej.
+\texttt{horizon\_sentiment} pozostaje najszybszy niezależnie od wielkości zbioru.
+
+\subsection{Zgodność między modelami a z referencją}
+
+\texttt{horizon\_sentiment} ma najwyższą zgodność z referencją ($\kappa$=0,747),
+\texttt{tabularisai\_multilingual} najwyższą wśród modeli emocji ($\kappa$=0,734).
+Zgodność parami między modelami sentymentu jest umiarkowana ($\kappa$ 0,44--0,52) --
+modele się od siebie wyraźnie różnią, mimo klasyfikowania tego samego, prostego
+3-klasowego zadania.
+
+\subsection{Porównanie z oceną ludzką}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+& Sentyment & Emocje \\
+\midrule
+Zgodność międzyoceniająca (śr. $\kappa$) & 0,89 & 0,88 \\
+Większość głosów vs. referencja (accuracy / $\kappa$) & 0,933 / 0,886 & 0,767 / 0,715 \\
+\bottomrule
+\end{tabular}
+\caption{Trzej oceniający (Andrzej, Filip, Adam) niezależnie oceniali te same 30
+zanonimizowanych tekstów.}
+\end{table}
+
+Ludzie zgadzają się ze sobą bardzo silnie ($\kappa\approx$0,88--0,89) i w 93,3\% zgadzają
+się z referencją dla sentymentu -- czyli \textbf{referencja wynikająca z nazwy pliku jest
+wiarygodna dla sentymentu}. Dla emocji zgodność z referencją jest niższa (76,7\%) --
+emocje są z natury bardziej subiektywne i wieloznaczne niż sentyment, co widać także
+w niższej (choć wciąż wysokiej) zgodności międzyoceniającej.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Model & Zgodność z ludźmi & Zgodność z referencją (ten podzbiór) \\
+\midrule
+horizon\_sentiment        & \textbf{0,933} & 0,867 \\
+bardsai\_sentiment        & 0,667 & 0,633 \\
+herbert\_sentiment        & 0,633 & 0,600 \\
+emotion\_roberta\_pl6     & 0,633 & 0,567 \\
+tabularisai\_multilingual & 0,600 & 0,533 \\
+goemotions\_pl\_gpt2      & 0,433 & 0,400 \\
+\bottomrule
+\end{tabular}
+\caption{Zgodność modeli z większością głosów ludzkich oceniających (n=30).}
+\end{table}
+
+\texttt{horizon\_sentiment} jest zgodny z ludźmi (93,3\%) nawet bardziej niż z surową
+referencją z nazwy pliku (86,7\%) na tym samym podzbiorze -- to najsilniejszy dowód w
+całym badaniu, że ten model najlepiej odwzorowuje rzeczywisty ludzki osąd, nie tylko
+"zgaduje" referencję. Ciekawie, kolejność modeli emocji się tu odwraca względem
+\S4.1 -- \texttt{emotion\_roberta\_pl6} (0,633) wypada lepiej niż
+\texttt{tabularisai\_multilingual} (0,600) w zgodności z ludźmi, mimo niższej ogólnej
+dokładności -- możliwe, że ten mniejszy podzbiór (30 z 174 tekstów) akurat trafił na
+przypadki łatwiejsze dla pierwszego modelu.
+
+\section{Analiza wyników -- pytania z wytycznych}
+
+\begin{enumerate}
+    \item \textbf{Czy wykrycie złości powinno zmieniać sposób formułowania odpowiedzi?}
+    Tak -- przy wykrytej złości (klasa \texttt{anger}) odpowiedź powinna być krótsza,
+    bardziej konkretna, bez żartów/emotikonów, z wyraźnym potwierdzeniem zrozumienia
+    problemu przed podaniem rozwiązania. Biorąc pod uwagę, że najlepszy model emocji
+    (\texttt{tabularisai\_multilingual}) ma dla \texttt{anger} precyzję 1,00 ale recall
+    0,79 -- system nie wykryje części prawdziwych przypadków złości, więc taka zmiana
+    tonu powinna też częściowo zależeć od innych sygnałów (wielkie litery, wykrzykniki,
+    powtórzenia), nie tylko od samej klasyfikacji emocji.
+    \item \textbf{Czy frustracja powinna skutkować przekazaniem do konsultanta?} Żaden z
+    testowanych modeli nie ma odrębnej klasy "frustracja" (\texttt{tabularisai\_multilingual}
+    ma ją w swoich 11 surowych etykietach, ale w naszym mapowaniu scalona jest z
+    \texttt{anger}). W praktyce rekomendujemy przekazanie do konsultanta po
+    \emph{powtórzonym} wykryciu negatywnego sentymentu/złości w tej samej rozmowie
+    (patrz pkt. 4), nie po jednej wypowiedzi -- jednorazowa złość często rozwiązuje się
+    samym potwierdzeniem zrozumienia problemu.
+    \item \textbf{Czy niepewność powinna powodować dodatkowe wyjaśnienia?} Tak, ale żaden
+    z sześciu modeli nie rozpoznaje niepewności jako kategorii -- najbliższym sygnałem w
+    naszych danych jest klasa \texttt{neutral}/\texttt{none} (wypowiedzi niejednoznaczne,
+    np. "To ciekawe rozwiązanie…"), na której wszystkie modele wypadają najsłabiej
+    (kolumna "Niejedn." w Tabeli 4) -- paradoksalnie, tam gdzie dodatkowe wyjaśnienie
+    byłoby najbardziej przydatne, modele są najmniej wiarygodne.
+    \item \textbf{Czy system powinien uwzględniać emocje z poprzednich wypowiedzi?} Tak --
+    jednorazowa złość/ironia to naturalna reakcja na pojedynczy problem, ale narastająca
+    częstość negatywnych emocji w rozmowie jest silniejszym sygnałem rzeczywistej
+    frustracji niż pojedyncza klasyfikacja. Żaden z testowanych modeli nie ma pamięci
+    kontekstu -- to musiałoby być zaimplementowane w warstwie interfejsu konwersacyjnego,
+    nad modelami klasyfikacji.
+    \item \textbf{Konsekwencje błędnego rozpoznania emocji.} Dane z badania pokazują
+    konkretne ryzyko: \texttt{herbert\_sentiment} i \texttt{bardsai\_sentiment}
+    interpretują ironię jako pozytywny sentyment w 90\% i 80\% przypadków (Tabela 5) --
+    w interfejsie sklepu internetowego system odpowiedziałby entuzjastycznie na skargę
+    ("No cudownie, kolejna aktualizacja, która wszystko zepsuła") zamiast ją
+    eskalować, co realnie zirytowałoby użytkownika bardziej niż brak reakcji na emocje
+    w ogóle. Fałszywie dodatnie wykrycie złości (user neutralny odczytany jako zły)
+    niepotrzebnie eskalowałoby prostą rozmowę do konsultanta, kosztem czasu obu stron.
+\end{enumerate}
+
+\section{Podsumowanie i wnioski końcowe}
+\textbf{horizon\_sentiment} (\texttt{Horizon-Labs/multilingual-sentiment-small}) jest
+zdecydowanie najlepszym z sześciu testowanych narzędzi: najwyższa dokładność (0,839),
+najlepsza odporność na negację/ironię/niejednoznaczność, najniższy czas klasyfikacji
+i -- co najważniejsze -- najwyższa zgodność nie tylko z referencją z nazwy pliku, ale
+także z rzeczywistą oceną ludzką (93,3\%). Jest też najmniejszym z trzech modeli
+sentymentu, co dodatkowo przemawia na jego korzyść pod kątem integracji. Dla emocji
+\textbf{tabularisai\_multilingual} wypada najlepiej ogólnie, choć w porównaniu z ludzką
+oceną (mniejszy podzbiór) \texttt{emotion\_roberta\_pl6} -- jedyny model \emph{wymagany}
+przez brief -- wypada nieoczekiwanie konkurencyjnie.
+
+\textbf{Rekomendacja dla docelowego interfejsu konwersacyjnego}: \texttt{horizon\_sentiment}
+jako główny klasyfikator sentymentu, \texttt{tabularisai\_multilingual} jako klasyfikator
+emocji (szerszy zakres surowych etykiet multi-label ułatwia przyszłe rozszerzenia, np.
+rozpoznanie frustracji). Żaden model nie rozpoznaje ironii bezpośrednio -- to pozostaje
+otwartym ryzykiem, które w praktyce dotyka 16\% interakcji w naszym zbiorze testowym (28
+z 174 tekstów oznaczonych jako ironiczne) i
+może prowadzić do odpowiedzi systemu wprost przeciwnej do intencji użytkownika.
+
+Zastrzeżenia metodologiczne: (1) wagi kryteriów i oceny manualne (zakres etykiet,
+czytelność, integracja) w \texttt{config.yaml} są propozycją projektową, nie oficjalną
+punktacją z brief'u; (2) klasa \texttt{sadness} wciąż ma najmniej przykładów
+referencyjnych ze wszystkich klas emocji (16 z 146), co ogranicza wiarygodność jej oceny
+mimo wzrostu zbioru; (3) ocena ludzka objęła tylko podzbiór 30 z 174 tekstów, oceniony
+przez 3 osoby z tej samej grupy projektowej, co nie jest w pełni niezależną walidacją.
+
+\end{document}

@@ -19,6 +19,8 @@ sentiment-benchmark/
   scripts/classify.py        # runs one or all models, measuring per-text and batch time
   scripts/evaluate.py        # metrics, subsets, agreement, errors, plots, final score
   scripts/run_all.py         # sync -> build_dataset -> classify (all) -> evaluate
+  scripts/anonymize_texts.py # samples + anonymizes texts for a blind human rating session
+  scripts/aggregate_ratings.py # compares filled-in human ratings vs. reference and models
   tests/fixtures/     # small sample set used to sanity-check build_dataset.py
 ```
 
@@ -154,6 +156,26 @@ python scripts\run_all.py
 Runs steps 3-6 in order (`--skip-sync` to reuse an already-synced `data/raw/`,
 `--device cuda` to classify on GPU).
 
+### 8. (optional) Blind human rating, as a sanity check on the filename-derived reference
+
+```powershell
+python scripts\anonymize_texts.py --exclude-speaker "Your Name"
+```
+
+Samples 30 texts (excluding whichever speaker is rating, so they aren't biased by
+recognizing their own writing), and writes `results/rating_sheet-NNN.csv` (anon_id, text,
+empty sentiment/emotion columns to fill in) and `results/mapping-NNN.csv` (anon_id -> real
+id/speaker/reference, kept separate so raters aren't primed with the "answer key"). Have
+each rater fill in a copy of the rating sheet, then:
+
+```powershell
+python scripts\aggregate_ratings.py
+```
+
+Writes `results/human_ratings_summary.md` / `.json`: inter-rater agreement, the human
+majority vote's agreement with the reference, and each model's agreement with that human
+majority on the same text subset.
+
 ## Data & privacy
 
 The shared test set contains written utterances from course participants, collected
@@ -164,16 +186,7 @@ and model outputs/metrics are tracked.
 ## Status and results
 
 See [docs/WYMAGANIA.md](docs/WYMAGANIA.md) for requirement-by-requirement status against
-the research brief.
-
-## Conclusions (to fill in after a full run)
-
-Questions from the research brief, to answer once `results/summary.md` has real numbers:
-
-- Should detected anger change how the system phrases its response?
-- Should detected frustration trigger a handoff to a human consultant?
-- Should detected uncertainty trigger additional explanations?
-- Should the system factor in emotions detected in the user's previous messages, not just
-  the current one?
-- What are the consequences of misrecognizing emotion (false positive vs. false negative,
-  and for which emotion)?
+the research brief, and [docs/main.tex](docs/main.tex) for the full written report with
+real results and conclusions (the research brief's questions about anger/frustration/
+uncertainty/conversation-history/misrecognition-consequences are answered in its
+"Analiza wyników" section). A presentation slide deck is not done yet.
